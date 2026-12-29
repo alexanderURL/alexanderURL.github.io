@@ -118,6 +118,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Toda la tarjeta abre el caso. */
 .more::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
 
+/* ---------- Sobre mí ---------- */
+.about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px 48px; }
+.about p { max-width: 58ch; }
+.about .lead { margin-bottom: 20px; color: var(--title); font: 400 clamp(1.25rem, 2.2vw, 1.5rem)/1.45 var(--display); letter-spacing: -.01em; text-wrap: pretty; }
+.traits { margin-top: 36px; }
+.traits div { display: grid; grid-template-columns: 140px 1fr; gap: 4px 24px; padding-block: 16px; border-top: 1px solid var(--edge); }
+.traits dd { color: var(--title); }
+
 /* ---------- Casos ---------- */
 dialog { width: min(680px, 100% - 32px); max-height: min(780px, 100dvh - 32px); padding: 0; border: 1px solid var(--edge-strong); border-radius: 20px; background: #111114; color: var(--text); overflow-y: auto; overscroll-behavior: contain; }
 dialog::backdrop { background: rgba(5, 5, 7, .78); }
@@ -163,7 +171,7 @@ footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid 
   .work > svg { width: 42%; height: auto; object-fit: cover; border: 0; border-right: 1px solid var(--edge); border-radius: 15px 0 0 15px; flex: none; }
 }
 @media (max-width: 680px) {
-  .head { grid-template-columns: 1fr; }
+  .head, .about { grid-template-columns: 1fr; }
   .head p { justify-self: start; }
   .work { flex-direction: column; }
   .work > svg { width: 100%; border: 0; border-bottom: 1px solid var(--edge); border-radius: 15px 15px 0 0; }
@@ -178,6 +186,7 @@ footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid 
   .skill { display: grid; grid-template-columns: 24px 1fr; gap: 4px 18px; padding: 24px; }
   .skill h3 { margin: 0; }
   .skill p { grid-column: 2; }
+  .traits div { grid-template-columns: 1fr; }
 }
 @media (max-width: 350px) { .nav li:first-child { display: none; } }
 /* Menos movimiento: quedan los fundidos y los cambios de color, sin desplazamientos. */
@@ -292,6 +301,18 @@ footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid 
           <button class="more" type="button" data-case="caso-inventario">Ver caso de estudio<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
         </div></article></li>
     </ul>
+  </section>
+
+  <section class="block wrap about" id="sobre-mi" aria-labelledby="t-sobre">
+    <h2 class="reveal" id="t-sobre">Sobre mí</h2>
+    <div class="reveal" style="--i:1">
+      <p class="lead">Soy Alexander. Me interesan los problemas que se esconden en una hoja de cálculo o en un documento que nadie tiene tiempo de leer.</p>
+      <p>Prefiero empezar por algo pequeño que funcione y mejorarlo contigo. Te explico cómo se obtiene cada resultado, qué supone y dónde puede fallar, para que decidas con toda la información.</p>
+      <dl class="traits">
+        <div><dt>Herramientas</dt><dd>Python, Excel y Google Sheets, asistentes de IA</dd></div>
+        <div><dt>Modalidad</dt><dd>Remoto y presencial</dd></div>
+      </dl>
+    </div>
   </section>
 </main>
 
