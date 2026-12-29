@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Analizador de CSV · Alexander URL</title>
+<meta name="description" content="Resume un CSV, lo grafica y señala qué revisar. Todo ocurre en tu navegador.">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap"><a class="back" href="../index.html#proyectos">← Volver al portafolio</a></header>
+<main class="wrap">
+  <h1>Analizador de CSV</h1>
+  <p class="intro">Resume un archivo, lo grafica y señala qué revisar antes de confiar en él. Empieza con el ejemplo o usa uno tuyo.</p>
+  <section id="demo" aria-label="Herramienta">
+    <div class="tool" id="tool">
+      <input class="sr" type="file" id="archivo" accept=".csv,.tsv,.txt,text/csv">
+      <div class="tool-head">
+        <div>
+          <p class="file" id="nombre">ventas-ejemplo.csv</p>
+          <p class="muted" id="origen">Datos simulados. Arrastra aquí tu propio CSV para reemplazarlos.</p>
+        </div>
+        <div class="tool-actions"><button class="btn small" id="ejemplo" type="button" hidden>Volver al ejemplo</button>
+        <label class="btn small primary" for="archivo">Analizar mi CSV</label></div>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+      <dl class="stats" id="stats"></dl>
+      <div class="controls">
+        <label>Calcular <select id="agg"><option value="sum">Suma</option><option value="avg">Promedio</option><option value="count">Número de filas</option></select></label>
+        <label>de <select id="medida"></select></label>
+        <label>por <select id="grupo"></select></label>
+        <button class="btn small" id="vista" type="button" aria-pressed="false">Ver como tabla</button>
+      </div>
+      <div class="result">
+        <figure>
+          <figcaption id="titulo"></figcaption>
+          <div id="grafico" role="list" aria-labelledby="titulo"></div>
+          <div class="scroll"><table id="tabla" hidden></table></div>
+          <p class="muted" id="nota"></p>
+        </figure>
+        <div class="findings">
+          <h3>Qué revisar antes de decidir</h3>
+          <ul id="hallazgos"></ul>
+        </div>
+      </div>
+    </div>
+    <p class="muted under">Tu archivo se procesa en tu navegador y no se envía a ningún servidor.</p>
+    <div class="tip" id="tip" hidden></div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

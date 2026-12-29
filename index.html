@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander URL · Producto digital, datos e IA</title>
+<meta name="description" content="Diseño y desarrollo de productos digitales apoyados en datos e inteligencia artificial.">
+<meta name="theme-color" content="#09090b">
+<meta property="og:title" content="Alexander URL · Producto digital, datos e IA">
+<meta property="og:description" content="Diseño y desarrollo de productos digitales apoyados en datos e inteligencia artificial.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap">
+<script>
+// «calm» respeta la preferencia de menos movimiento. ?animaciones=si la omite para previsualizar.
+(root => {
+  const q = matchMedia('(prefers-reduced-motion: reduce)'), force = new URLSearchParams(location.search).get('animaciones') === 'si';
+  const set = () => root.classList.toggle('calm', q.matches && !force);
+  root.classList.add('js'); set(); q.addEventListener('change', set);
+})(document.documentElement);
+</script>
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #09090b;
+  --glass: rgba(255, 255, 255, .03);
+  --edge: rgba(255, 255, 255, .08);
+  --edge-strong: rgba(255, 255, 255, .2);
+  --title: #fff;
+  --text: #a1a1aa;
+  --accent: #8fb4cc;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --gap: clamp(96px, 13vw, 176px);
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); font: 400 1rem/1.65 var(--body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { color: var(--title); font-family: var(--display); font-weight: 500; text-wrap: balance; }
+h2 { font-size: clamp(1.875rem, 3.6vw, 2.75rem); line-height: 1.1; letter-spacing: -.03em; }
+h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+::selection { background: #2d4555; color: #fff; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.skip { position: fixed; top: -80px; left: 20px; z-index: 30; padding: 10px 16px; border-radius: 8px; background: #fff; color: #09090b; }
+.skip:focus { top: 16px; }
+#campo { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+
+/* ---------- Navegación ---------- */
+.nav { position: fixed; inset: 16px 0 auto; z-index: 20; }
+.nav-in { display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 10px 0 20px; border: 1px solid transparent; border-radius: 16px; transition: background .5s var(--ease), border-color .5s var(--ease); }
+.nav.scrolled .nav-in { background: rgba(14, 14, 17, .72); border-color: var(--edge); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--title); font: 500 1rem var(--display); }
+.logo svg { width: 24px; height: 24px; fill: currentColor; }
+.nav ul { display: flex; }
+.nav li a { display: block; padding: 10px 14px; font-size: .9063rem; transition: color .3s var(--ease); }
+.nav li a:hover, .nav li a[aria-current] { color: var(--title); }
+.nav li a::after { content: ""; display: block; height: 1px; margin-top: 2px; background: var(--accent); transform: scaleX(0); transition: transform .5s var(--ease); }
+.nav li a[aria-current]::after { transform: none; }
+
+/* ---------- Portada ---------- */
+.hero { display: grid; place-content: center; justify-items: center; min-height: min(88svh, 860px); padding-block: 140px 72px; text-align: center; }
+.hero h1 { max-width: 11ch; font-size: clamp(2.875rem, 8.4vw, 6rem); line-height: .98; letter-spacing: -.04em; }
+.hero p { max-width: 50ch; margin-top: 28px; font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 1px solid var(--edge-strong); border-radius: 12px; color: var(--title); font-size: .9688rem; font-weight: 500; white-space: nowrap; transition: background .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease); }
+.btn:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .34); }
+.btn:active { transform: scale(.985); }
+.btn.solid { background: #fff; border-color: #fff; color: #09090b; }
+.btn.solid:hover { background: #dcdce0; border-color: #dcdce0; }
+
+/* ---------- Secciones y tarjetas ---------- */
+.block { padding-top: var(--gap); }
+.head { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 16px 48px; margin-bottom: clamp(32px, 5vw, 56px); }
+.head p { max-width: 46ch; justify-self: end; }
+.grid { display: grid; gap: 16px; }
+.four { grid-template-columns: repeat(4, 1fr); }
+.three { grid-template-columns: repeat(3, 1fr); }
+.card { position: relative; height: 100%; border: 1px solid var(--edge); border-radius: 16px; background: var(--glass); transition: transform .6s var(--ease), background .6s var(--ease); }
+/* El borde se ilumina solo cerca del cursor. */
+.card::before { content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: inherit; background: radial-gradient(260px circle at var(--x, 50%) var(--y, 0%), rgba(172, 204, 224, .6), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; pointer-events: none; transition: opacity .6s var(--ease); }
+.card:focus-within::before { opacity: 1; }
+@media (hover: hover) {
+  .card { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .card:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .045); }
+  .card:hover::before { opacity: 1; }
+}
+.skill { padding: 28px 24px 32px; }
+.skill .icon { width: 24px; height: 24px; color: var(--title); transition: color .6s var(--ease); }
+.skill:hover .icon { color: var(--accent); }
+.skill h3 { margin: 44px 0 10px; }
+.skill p, .work p { font-size: .9375rem; }
+
+/* ---------- Proyectos ---------- */
+.work { display: flex; flex-direction: column; }
+.work > svg { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--edge); border-radius: 15px 15px 0 0; background: #0e0e11; }
+.work-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 22px 24px 14px; }
+.meta { display: flex; justify-content: space-between; gap: 12px; width: 100%; margin-bottom: 14px; font-size: .875rem; }
+.state { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.state::before { content: ""; width: 7px; height: 7px; border: 1px solid var(--text); border-radius: 50%; }
+.state.live::before { border-color: var(--accent); background: var(--accent); }
+.work h3 { margin-bottom: 8px; }
+.more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: auto; color: var(--title); font-size: .9375rem; font-weight: 500; }
+.work p { margin-bottom: 14px; }
+.more .icon { width: 16px; height: 16px; color: var(--text); transition: transform .5s var(--ease), color .5s var(--ease); }
+.more:hover .icon { transform: translate(2px, -2px); color: var(--accent); }
+/* Toda la tarjeta abre el caso. */
+.more::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+
+/* ---------- Casos ---------- */
+dialog { width: min(680px, 100% - 32px); max-height: min(780px, 100dvh - 32px); padding: 0; border: 1px solid var(--edge-strong); border-radius: 20px; background: #111114; color: var(--text); overflow-y: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(5, 5, 7, .78); }
+dialog[open] { animation: rise .55s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.case { padding: clamp(24px, 5vw, 44px); }
+.case-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.case h2 { font-size: clamp(1.625rem, 4vw, 2.125rem); }
+.close { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -8px 0 0; flex: none; border-radius: 12px; transition: background .3s, color .3s; }
+.close:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.case .note { margin-top: 10px; color: var(--accent); font-size: .9375rem; }
+.case dt { margin-top: 26px; color: var(--title); font-weight: 600; }
+.case dd { margin-top: 4px; }
+.case .actions { justify-content: flex-start; margin-top: 32px; }
+
+/* ---------- Pie ---------- */
+footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid var(--edge); }
+.talk { display: grid; justify-items: start; padding-block: clamp(64px, 9vw, 112px); }
+.talk h2 { max-width: 15ch; font-size: clamp(2.25rem, 5.6vw, 4rem); line-height: 1.02; }
+.talk > p { max-width: 48ch; margin-top: 20px; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 36px; }
+.mail a { color: var(--title); font: 400 clamp(1.125rem, 2.6vw, 1.625rem) var(--display); overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--edge-strong); text-decoration-thickness: 1px; text-underline-offset: 8px; transition: text-decoration-color .4s var(--ease); }
+.mail a:hover { text-decoration-color: var(--accent); }
+.mail .btn { min-width: 158px; min-height: 44px; padding: 0 16px; }
+.mail .icon { width: 16px; height: 16px; }
+.mail .done { display: none; color: var(--accent); }
+.copied .done { display: block; }
+.copied .idle { display: none; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 24px 32px; font-size: .9063rem; }
+.legal a { display: inline-flex; align-items: center; gap: 4px; transition: color .3s var(--ease); }
+.legal a:hover { color: #fff; }
+.legal .icon { width: 14px; height: 14px; }
+
+/* ---------- Aparición al hacer scroll ---------- */
+.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Adaptación ---------- */
+@media (max-width: 960px) {
+  .four { grid-template-columns: 1fr 1fr; }
+  .three { grid-template-columns: 1fr; }
+  .work { flex-direction: row; }
+  .work > svg { width: 42%; height: auto; object-fit: cover; border: 0; border-right: 1px solid var(--edge); border-radius: 15px 0 0 15px; flex: none; }
+}
+@media (max-width: 680px) {
+  .head { grid-template-columns: 1fr; }
+  .head p { justify-self: start; }
+  .work { flex-direction: column; }
+  .work > svg { width: 100%; border: 0; border-bottom: 1px solid var(--edge); border-radius: 15px 15px 0 0; }
+  .nav { top: 10px; }
+  .nav .wrap { width: calc(100% - 20px); }
+  .nav-in { padding: 0 4px 0 14px; }
+  .nav .logo span { display: none; }
+  .nav li a { padding: 10px 9px; font-size: .875rem; }
+}
+@media (max-width: 480px) {
+  .four { grid-template-columns: 1fr; }
+  .skill { display: grid; grid-template-columns: 24px 1fr; gap: 4px 18px; padding: 24px; }
+  .skill h3 { margin: 0; }
+  .skill p { grid-column: 2; }
+}
+@media (max-width: 350px) { .nav li:first-child { display: none; } }
+/* Menos movimiento: quedan los fundidos y los cambios de color, sin desplazamientos. */
+.calm { scroll-behavior: auto; }
+.calm .reveal { transform: none; transition: opacity .6s ease; transition-delay: 0s; }
+.calm .card:hover, .calm .btn:active, .calm .more:hover .icon { transform: none; }
+.calm dialog[open] { animation: none; }
+.calm .nav li a::after { transition: none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<canvas id="campo" aria-hidden="true"></canvas>
+
+<!-- Iconos de Lucide (licencia ISC), incrustados para no cargar la biblioteca -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect width="7" height="18" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <nav class="nav-in" aria-label="Principal">
+      <a class="logo" href="#inicio" aria-label="Alexander URL, inicio">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 13 4h6l9 24h-6L16 11l-6 17z"/><path d="M13 22h6v6h-6z"/></svg>
+        <span>Alexander URL</span>
+      </a>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="hero wrap" id="inicio">
+    <h1 class="reveal">Eleva tu presencia digital</h1>
+    <p class="reveal" style="--i:1">Diseño y desarrollo productos digitales apoyados en datos e inteligencia artificial, claros para quien los usa y útiles para quien decide.</p>
+    <div class="actions reveal" style="--i:2">
+      <a class="btn solid" href="#contacto">Iniciar un proyecto</a>
+      <a class="btn" href="#proyectos">Ver proyectos</a>
+    </div>
+  </section>
+
+  <section class="block wrap" id="servicios" aria-labelledby="t-servicios">
+    <div class="head reveal">
+      <h2 id="t-servicios">De la pregunta al producto</h2>
+      <p>Cuatro capacidades que funcionan por separado, pero rinden más cuando una misma persona las conecta.</p>
+    </div>
+    <ul class="grid four">
+      <li class="reveal"><article class="card skill"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><h3>Estrategia</h3><p>Definimos qué decisión hay que mejorar, qué datos existen y qué merece la pena construir primero.</p></article></li>
+      <li class="reveal" style="--i:1"><article class="card skill"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg><h3>Diseño</h3><p>Interfaces y tableros sobrios, donde lo importante se entiende sin manual ni explicaciones.</p></article></li>
+      <li class="reveal" style="--i:2"><article class="card skill"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><h3>Desarrollo</h3><p>Sitios, herramientas internas y automatizaciones con IA, en código limpio y documentado.</p></article></li>
+      <li class="reveal" style="--i:3"><article class="card skill"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg><h3>Optimización</h3><p>Datos limpios, procesos más rápidos y mejoras guiadas por lo que se mide, no por intuición.</p></article></li>
+    </ul>
+  </section>
+
+  <section class="block wrap" id="proyectos" aria-labelledby="t-proyectos">
+    <div class="head reveal">
+      <h2 id="t-proyectos">Proyectos recientes</h2>
+      <p>Una herramienta que puedes usar ahora mismo y dos conceptos que muestran cómo abordo un problema.</p>
+    </div>
+    <ul class="grid three">
+      <li class="reveal"><article class="card work">
+        <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="#fff"><g opacity=".09"><path d="M48 72h40v8H48zM104 72h28v8h-28zM148 72h36v8h-36zM48 108h32v8H48zM104 108h36v8h-36zM148 108h24v8h-24zM48 144h40v8H48zM148 144h32v8h-32zM48 180h28v8H48zM104 180h32v8h-32zM148 180h36v8h-36zM48 216h36v8H48zM104 216h24v8h-24zM148 216h28v8h-28z"/></g><path opacity=".08" d="M40 93h152v1H40zM40 129h152v1H40zM40 165h152v1H40zM40 201h152v1H40zM232 48h1v204h-1z"/></g>
+          <rect x="103" y="143" width="30" height="10" fill="none" stroke="#8fb4cc" stroke-dasharray="3 3"/>
+          <g fill="#fff"><rect opacity=".5" x="264" y="68" width="168" height="16" rx="3"/><rect opacity=".34" x="264" y="104" width="116" height="16" rx="3"/><rect fill="#8fb4cc" x="264" y="140" width="84" height="16" rx="3"/><rect opacity=".2" x="264" y="176" width="56" height="16" rx="3"/><rect opacity=".12" x="264" y="212" width="30" height="16" rx="3"/></g>
+        </svg>
+        <div class="work-body">
+          <div class="meta"><span>Datos</span><span class="state live">En uso</span></div>
+          <h3>Analizador de CSV</h3>
+          <p>Convierte una hoja de cálculo en un gráfico y señala qué revisar antes de confiar en ella.</p>
+          <button class="more" type="button" data-case="caso-csv">Ver caso de estudio<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+        </div></article></li>
+      <li class="reveal" style="--i:1"><article class="card work">
+        <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke="#fff" stroke-opacity=".12" fill="#131317"><rect x="116" y="34" width="168" height="232" rx="8"/><rect x="100" y="46" width="168" height="232" rx="8"/><rect x="84" y="58" width="168" height="260" rx="8" fill="#17171c"/></g>
+          <g fill="#fff"><rect opacity=".5" x="106" y="84" width="72" height="8" rx="2"/><path opacity=".13" d="M106 112h124v6H106zM106 128h110v6H106zM106 144h118v6H106zM106 196h122v6H106zM106 212h98v6h-98zM106 228h116v6H106zM106 244h70v6h-70z"/></g>
+          <rect x="100" y="164" width="136" height="18" rx="3" fill="#8fb4cc" fill-opacity=".2"/><rect x="106" y="170" width="104" height="6" rx="2" fill="#8fb4cc"/>
+          <path d="M236 173h40c14 0 14-37 28-37h10" fill="none" stroke="#8fb4cc" stroke-opacity=".7"/>
+          <rect x="314" y="104" width="116" height="66" rx="8" fill="#17171c" stroke="#fff" stroke-opacity=".18"/><g fill="#fff"><rect opacity=".55" x="330" y="122" width="54" height="7" rx="2"/><path opacity=".18" d="M330 140h82v6h-82zM330 152h60v6h-60z"/></g>
+        </svg>
+        <div class="work-body">
+          <div class="meta"><span>Inteligencia artificial</span><span class="state">Concepto</span></div>
+          <h3>Lector de contratos</h3>
+          <p>Extrae fechas, importes y obligaciones, y muestra siempre la frase en la que se apoya.</p>
+          <button class="more" type="button" data-case="caso-contratos">Ver caso de estudio<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+        </div></article></li>
+      <li class="reveal" style="--i:2"><article class="card work">
+        <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M48 90h384M48 140h384M48 190h384M48 240h384" stroke="#fff" stroke-opacity=".07"/>
+          <path d="M48 112c40 6 60-14 96 6s56 30 88 34 40 20 64 34v54H48z" fill="#fff" fill-opacity=".04"/>
+          <path d="M48 112c40 6 60-14 96 6s56 30 88 34 40 20 64 34" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+          <path d="M296 186c30 16 50 34 78 40s40 4 58 6" fill="none" stroke="#8fb4cc" stroke-width="2" stroke-dasharray="5 6"/>
+          <path d="M296 186c30 4 60 10 136 18v40c-60-4-96-22-136-58z" fill="#8fb4cc" fill-opacity=".1"/>
+          <path d="M296 62v178" stroke="#fff" stroke-opacity=".18"/><circle cx="296" cy="186" r="5" fill="#8fb4cc" stroke="#0e0e11" stroke-width="3"/>
+        </svg>
+        <div class="work-body">
+          <div class="meta"><span>Diseño de producto</span><span class="state">Concepto</span></div>
+          <h3>Panel de inventario</h3>
+          <p>Una sola pantalla para anticipar qué producto se agotará y cuándo conviene reponerlo.</p>
+          <button class="more" type="button" data-case="caso-inventario">Ver caso de estudio<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
+        </div></article></li>
+    </ul>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="talk">
+      <h2 class="reveal">Hablemos de lo que quieres construir</h2>
+      <p class="reveal" style="--i:1">Cuéntame qué problema quieres resolver y para quién. Con unas líneas basta para empezar.</p>
+      <div class="mail reveal" style="--i:2">
+        <a id="correo" href="mailto:alexsalcedo17107@gmail.com?subject=Consulta%20desde%20tu%20portafolio">alexsalcedo17107@gmail.com</a>
+        <button class="btn" id="copiar" type="button">
+          <svg class="icon idle" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon done" aria-hidden="true"><use href="#i-check"/></svg>
+          <span id="copiar-texto" aria-live="polite">Copiar correo</span>
+        </button>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Alexander URL. Todos los derechos reservados.</p>
+      <!-- Añade aquí más redes, por ejemplo LinkedIn -->
+      <a href="https://github.com/alexanderURL" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Casos de estudio -->
+<dialog id="caso-csv" aria-labelledby="c1"><div class="case">
+  <div class="case-top"><h2 id="c1">Analizador de CSV</h2><button class="close" type="button" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p class="note">Herramienta funcional, disponible en este sitio.</p>
+  <dl>
+    <dt>Problema</dt><dd>Muchas decisiones se toman con hojas de cálculo que esconden celdas vacías, filas repetidas o cifras mal escritas.</dd>
+    <dt>Enfoque</dt><dd>Un análisis inmediato que reconoce fechas y números en distintos formatos, agrupa los datos y muestra los avisos junto al resultado.</dd>
+    <dt>Decisión clave</dt><dd>Todo ocurre en el navegador. El archivo no se envía a ningún servidor, así que se puede probar con datos propios.</dd>
+    <dt>Tecnología</dt><dd>HTML, CSS y JavaScript sin dependencias, con pruebas automáticas para los cálculos.</dd>
+  </dl>
+  <div class="actions"><a class="btn solid" href="demo/index.html">Abrir la herramienta</a></div>
+</div></dialog>
+<dialog id="caso-contratos" aria-labelledby="c2"><div class="case">
+  <div class="case-top"><h2 id="c2">Lector de contratos</h2><button class="close" type="button" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p class="note">Proyecto conceptual, no es un encargo de cliente.</p>
+  <dl>
+    <dt>Problema</dt><dd>Revisar contratos largos consume horas, y una fecha de renovación olvidada puede salir cara.</dd>
+    <dt>Enfoque</dt><dd>Un modelo de IA localiza vencimientos, importes y obligaciones, y los ordena en una ficha fácil de comparar.</dd>
+    <dt>Decisión clave</dt><dd>Cada dato enlaza con su frase original. Si no hay una frase que lo respalde, se marca como pendiente de revisión.</dd>
+    <dt>Qué mediría</dt><dd>Datos correctos frente a una revisión manual y tiempo dedicado a cada documento.</dd>
+  </dl>
+</div></dialog>
+<dialog id="caso-inventario" aria-labelledby="c3"><div class="case">
+  <div class="case-top"><h2 id="c3">Panel de inventario</h2><button class="close" type="button" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p class="note">Proyecto conceptual, no es un encargo de cliente.</p>
+  <dl>
+    <dt>Problema</dt><dd>Los reportes de existencias dicen qué falta hoy, cuando ya es tarde para pedirlo.</dd>
+    <dt>Enfoque</dt><dd>El panel proyecta las existencias según el ritmo de venta y ordena los productos por urgencia.</dd>
+    <dt>Decisión clave</dt><dd>La previsión se muestra como un rango, no como una cifra exacta, para que la incertidumbre sea visible.</dd>
+    <dt>Qué mediría</dt><dd>Días sin existencias y capital inmovilizado en productos de baja rotación.</dd>
+  </dl>
+</div></dialog>
+
+<script>
+(() => {
+  'use strict';
+  const calm = () => document.documentElement.classList.contains('calm');
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- Constelación de fondo ---------- */
+  const canvas = $('#campo'), ctx = canvas.getContext('2d');
+  const LINK = 140, REACH = 170, FRAME = 1000 / 30;
+  const mouse = { x: 0, y: 0, on: false };
+  let W = 0, H = 0, dots = [], raf = 0, last = 0;
+
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    // En móvil, la barra del navegador cambia el alto: no se regenera el campo por eso.
+    const rebuild = w !== W || !dots.length;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = w; H = h;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (rebuild) {
+      const n = Math.max(18, Math.min(64, Math.round(W * H / 21000)));
+      dots = Array.from({ length: n }, () => {
+        const a = Math.random() * Math.PI * 2, s = .05 + Math.random() * .09;
+        return { x: Math.random() * W, y: Math.random() * H, vx: Math.cos(a) * s, vy: Math.sin(a) * s, ox: 0, oy: 0, r: .7 + Math.random() * .7 };
+      });
+    }
+    draw(0);
+  }
+
+  function draw(step) {
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      d.x += d.vx * step; d.y += d.vy * step;
+      if (d.x < -20) d.x = W + 20; else if (d.x > W + 20) d.x = -20;
+      if (d.y < -20) d.y = H + 20; else if (d.y > H + 20) d.y = -20;
+      // El cursor aparta los puntos; vuelven solos a su trayectoria.
+      let tx = 0, ty = 0;
+      if (mouse.on) {
+        const dx = d.x - mouse.x, dy = d.y - mouse.y, q = Math.hypot(dx, dy);
+        if (q < REACH && q > 0) { const f = (1 - q / REACH) * 22; tx = dx / q * f; ty = dy / q * f; }
+      }
+      const k = Math.min(1, .05 * step);
+      d.ox += (tx - d.ox) * k; d.oy += (ty - d.oy) * k;
+      d.px = d.x + d.ox; d.py = d.y + d.oy;
+    }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < dots.length; i++) {
+      const a = dots[i];
+      for (let j = i + 1; j < dots.length; j++) {
+        const b = dots[j], dx = a.px - b.px, dy = a.py - b.py, q = dx * dx + dy * dy;
+        if (q > LINK * LINK) continue;
+        ctx.strokeStyle = `rgba(161,176,190,${(1 - Math.sqrt(q) / LINK) * .16})`;
+        ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py); ctx.stroke();
+      }
+    }
+    ctx.fillStyle = 'rgba(190,205,216,.25)';
+    for (const d of dots) { ctx.beginPath(); ctx.arc(d.px, d.py, d.r, 0, Math.PI * 2); ctx.fill(); }
+  }
+
+  function loop(t) {
+    raf = requestAnimationFrame(loop);
+    const dt = t - last;
+    if (dt < FRAME - 2) return;
+    last = t;
+    draw(Math.min(dt, 64) / 16.67);
+  }
+  // Se detiene si la pestaña no se ve o si el usuario prefiere menos movimiento.
+  function toggle() {
+    cancelAnimationFrame(raf); raf = 0;
+    if (!document.hidden && !calm()) { last = performance.now(); raf = requestAnimationFrame(loop); }
+  }
+  addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', toggle);
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', toggle);
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; } }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mouse.on = false; });
+  resize(); toggle();
+
+  /* ---------- Navegación ---------- */
+  const nav = $('#nav'), links = $$('.nav li a');
+  const sections = ['inicio', 'servicios', 'proyectos', 'contacto'].map(id => document.getElementById(id));
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    nav.classList.toggle('scrolled', scrollY > 24);
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const now = end ? sections.at(-1) : sections.findLast(s => s.getBoundingClientRect().top <= innerHeight * .4) ?? sections[0];
+    for (const a of links) a.hash === '#' + now.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* ---------- Aparición ---------- */
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- Luz del borde ---------- */
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const b = c.getBoundingClientRect();
+    c.style.setProperty('--x', `${e.clientX - b.left}px`);
+    c.style.setProperty('--y', `${e.clientY - b.top}px`);
+  }, { passive: true }));
+
+  /* ---------- Casos ---------- */
+  $$('[data-case]').forEach(b => b.addEventListener('click', () => { const d = document.getElementById(b.dataset.case); d.showModal(); d.scrollTop = 0; }));
+  $$('dialog').forEach(d => {
+    $('.close', d).addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  });
+
+  /* ---------- Copiar correo ---------- */
+  const copy = $('#copiar'), label = $('#copiar-texto'), mail = $('#correo');
+  let timer;
+  copy.addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(mail.textContent); }
+    catch { ok = false; getSelection().selectAllChildren(mail); }
+    copy.classList.toggle('copied', ok);
+    label.textContent = ok ? 'Copiado' : 'Pulsa Ctrl+C';
+    clearTimeout(timer);
+    timer = setTimeout(() => { copy.classList.remove('copied'); label.textContent = 'Copiar correo'; }, 2400);
+  });
+})();
+</script>
+</body>
+</html>
