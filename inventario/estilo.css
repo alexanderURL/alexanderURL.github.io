@@ -1,0 +1,28 @@
+.board{display:grid;grid-template-columns:1.15fr 1fr;gap:32px 44px;margin-top:28px}
+.board>*{min-width:0}
+.list td:nth-child(2),.list th:nth-child(2){text-align:left}
+.list td{padding-block:0;height:60px;vertical-align:middle}
+.list tbody tr{cursor:pointer}
+.list tbody tr:hover{background:#19191c}
+.list tbody tr.on{background:#1d2226}
+.list td:first-child,.list th:first-child{padding-left:12px}
+.pick{display:block;width:100%;padding:8px 0;border:0;background:none;color:var(--text);font:inherit;font-weight:500;text-align:left;cursor:pointer;line-height:1.35}
+.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.875rem;font-weight:400}
+.status::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#6b6b73}
+.out::before,.now::before{background:#d03b3b}.soon::before{background:#fab219}.ok::before{background:#0ca30c}
+.out::before{border-radius:1px}
+.excess::before,.still::before{background:none;border:1.5px solid #a1a1aa}
+.days small{white-space:nowrap;display:block;color:var(--muted);font-size:.875rem}
+.detail{align-self:start;position:sticky;top:20px;padding-top:6px}
+.detail h2{font:500 1.5rem/1.25 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+#d-frase{color:var(--muted);margin:8px 0 22px;min-height:3.3em}
+.detail figcaption{font-weight:500;font-size:.9375rem;margin-bottom:8px}
+#grafico svg{display:block;width:100%;height:auto;border-radius:6px;touch-action:pan-y}
+#grafico text{fill:var(--muted);font:400 12px "Plus Jakarta Sans",system-ui,sans-serif}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:16px}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.9375rem}
+.facts dt{color:var(--muted)}.facts dd{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+#omitidos{margin-top:20px}
+.notes{margin-top:16px;max-width:80ch}.notes p+p{margin-top:6px}
+@media(max-width:900px){.board{grid-template-columns:1fr}.detail{position:static;order:-1}#d-frase{min-height:0}}
+@media(max-width:480px){.facts{grid-template-columns:1fr}.list td:first-child,.list th:first-child{padding-left:6px}}

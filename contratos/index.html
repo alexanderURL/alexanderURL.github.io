@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Lector de contratos · Alexander URL</title>
+<meta name="description" content="Extrae fechas, importes, plazos y obligaciones de un contrato y muestra la frase original de cada dato.">
+<meta name="theme-color" content="#09090b">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../demo/styles.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="wrap"><a class="back" href="../index.html#proyectos">← Volver al portafolio</a></header>
+<main class="wrap">
+  <h1>Lector de contratos</h1>
+  <p class="intro">Encuentra fechas, importes, plazos y obligaciones, y muestra la frase en la que aparece cada uno.</p>
+  <section aria-label="Herramienta">
+    <div class="tool" id="tool">
+      <input class="sr" type="file" id="archivo" accept=".docx,.txt,text/plain">
+      <div class="tool-head">
+        <div><p class="file" id="nombre"></p><p class="muted" id="origen"></p></div>
+        <div class="tool-actions">
+          <button class="btn small" id="ejemplo" type="button" hidden>Volver al ejemplo</button>
+          <button class="btn small" id="pegar" type="button" aria-expanded="false" aria-controls="panel">Pegar texto</button>
+          <label class="btn small primary" for="archivo">Abrir Word o TXT</label>
+        </div>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+      <form id="panel" hidden><label for="texto">Texto del contrato, en español</label><textarea id="texto" rows="9" spellcheck="false"></textarea><button class="btn small primary" type="submit">Analizar texto</button></form>
+      <div class="notice" id="aviso" hidden></div>
+      <div class="reader">
+        <div class="sheet"><div id="ficha"></div><button class="btn small" id="copiar" type="button">Copiar resumen</button></div>
+        <div class="paper" id="papel" tabindex="0" role="region" aria-label="Texto del contrato"></div>
+      </div>
+    </div>
+    <div class="notes muted">
+      <p>Tu documento se procesa en tu navegador y no se envía a ningún servidor.</p>
+      <p>Funciona con reglas para contratos en español, no con IA generativa. Puede pasar por alto datos o etiquetarlos mal: comprueba cada uno en el texto. No sustituye el asesoramiento de un profesional.</p>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

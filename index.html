@@ -247,7 +247,7 @@ footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid 
   <section class="block wrap" id="proyectos" aria-labelledby="t-proyectos">
     <div class="head reveal">
       <h2 id="t-proyectos">Proyectos recientes</h2>
-      <p>Una herramienta que puedes usar ahora mismo y dos conceptos que muestran cómo abordo un problema.</p>
+      <p>Tres herramientas que puedes probar ahora mismo, con datos de ejemplo o con los tuyos, sin que salgan de tu navegador.</p>
     </div>
     <ul class="grid three">
       <li class="reveal"><article class="card work">
@@ -257,7 +257,7 @@ footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid 
           <g fill="#fff"><rect opacity=".5" x="264" y="68" width="168" height="16" rx="3"/><rect opacity=".34" x="264" y="104" width="116" height="16" rx="3"/><rect fill="#8fb4cc" x="264" y="140" width="84" height="16" rx="3"/><rect opacity=".2" x="264" y="176" width="56" height="16" rx="3"/><rect opacity=".12" x="264" y="212" width="30" height="16" rx="3"/></g>
         </svg>
         <div class="work-body">
-          <div class="meta"><span>Datos</span><span class="state live">En uso</span></div>
+          <div class="meta"><span>Datos</span><span class="state live">Disponible</span></div>
           <h3>Analizador de CSV</h3>
           <p>Convierte una hoja de cálculo en un gráfico y señala qué revisar antes de confiar en ella.</p>
           <button class="more" type="button" data-case="caso-csv">Ver caso de estudio<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
@@ -271,9 +271,9 @@ footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid 
           <rect x="314" y="104" width="116" height="66" rx="8" fill="#17171c" stroke="#fff" stroke-opacity=".18"/><g fill="#fff"><rect opacity=".55" x="330" y="122" width="54" height="7" rx="2"/><path opacity=".18" d="M330 140h82v6h-82zM330 152h60v6h-60z"/></g>
         </svg>
         <div class="work-body">
-          <div class="meta"><span>Inteligencia artificial</span><span class="state">Concepto</span></div>
+          <div class="meta"><span>Documentos</span><span class="state live">Disponible</span></div>
           <h3>Lector de contratos</h3>
-          <p>Extrae fechas, importes y obligaciones, y muestra siempre la frase en la que se apoya.</p>
+          <p>Encuentra fechas, importes y obligaciones, y muestra la frase en la que aparece cada dato.</p>
           <button class="more" type="button" data-case="caso-contratos">Ver caso de estudio<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
         </div></article></li>
       <li class="reveal" style="--i:2"><article class="card work">
@@ -286,7 +286,7 @@ footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid 
           <path d="M296 62v178" stroke="#fff" stroke-opacity=".18"/><circle cx="296" cy="186" r="5" fill="#8fb4cc" stroke="#0e0e11" stroke-width="3"/>
         </svg>
         <div class="work-body">
-          <div class="meta"><span>Diseño de producto</span><span class="state">Concepto</span></div>
+          <div class="meta"><span>Operaciones</span><span class="state live">Disponible</span></div>
           <h3>Panel de inventario</h3>
           <p>Una sola pantalla para anticipar qué producto se agotará y cuándo conviene reponerlo.</p>
           <button class="more" type="button" data-case="caso-inventario">Ver caso de estudio<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button>
@@ -319,7 +319,7 @@ footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid 
 <!-- Casos de estudio -->
 <dialog id="caso-csv" aria-labelledby="c1"><div class="case">
   <div class="case-top"><h2 id="c1">Analizador de CSV</h2><button class="close" type="button" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <p class="note">Herramienta funcional, disponible en este sitio.</p>
+  <p class="note">Herramienta propia, disponible en este sitio.</p>
   <dl>
     <dt>Problema</dt><dd>Muchas decisiones se toman con hojas de cálculo que esconden celdas vacías, filas repetidas o cifras mal escritas.</dd>
     <dt>Enfoque</dt><dd>Un análisis inmediato que reconoce fechas y números en distintos formatos, agrupa los datos y muestra los avisos junto al resultado.</dd>
@@ -330,23 +330,25 @@ footer { scroll-margin-top: 24px; margin-top: var(--gap); border-top: 1px solid 
 </div></dialog>
 <dialog id="caso-contratos" aria-labelledby="c2"><div class="case">
   <div class="case-top"><h2 id="c2">Lector de contratos</h2><button class="close" type="button" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <p class="note">Proyecto conceptual, no es un encargo de cliente.</p>
+  <p class="note">Herramienta propia, disponible en este sitio.</p>
   <dl>
     <dt>Problema</dt><dd>Revisar contratos largos consume horas, y una fecha de renovación olvidada puede salir cara.</dd>
-    <dt>Enfoque</dt><dd>Un modelo de IA localiza vencimientos, importes y obligaciones, y los ordena en una ficha fácil de comparar.</dd>
-    <dt>Decisión clave</dt><dd>Cada dato enlaza con su frase original. Si no hay una frase que lo respalde, se marca como pendiente de revisión.</dd>
-    <dt>Qué mediría</dt><dd>Datos correctos frente a una revisión manual y tiempo dedicado a cada documento.</dd>
+    <dt>Enfoque</dt><dd>Reconoce fechas, importes, plazos y obligaciones en contratos en español, y calcula el último día para avisar si no quieres renovar.</dd>
+    <dt>Decisión clave</dt><dd>Cada dato lleva a su frase original. Si el contrato es ambiguo, la herramienta lo dice en lugar de dar una fecha dudosa.</dd>
+    <dt>Tecnología</dt><dd>JavaScript sin dependencias. Reglas de lenguaje comprobables, sin IA generativa, y lectura de Word en el propio navegador.</dd>
   </dl>
+  <div class="actions"><a class="btn solid" href="contratos/index.html">Abrir la herramienta</a></div>
 </div></dialog>
 <dialog id="caso-inventario" aria-labelledby="c3"><div class="case">
   <div class="case-top"><h2 id="c3">Panel de inventario</h2><button class="close" type="button" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-  <p class="note">Proyecto conceptual, no es un encargo de cliente.</p>
+  <p class="note">Herramienta propia, disponible en este sitio.</p>
   <dl>
     <dt>Problema</dt><dd>Los reportes de existencias dicen qué falta hoy, cuando ya es tarde para pedirlo.</dd>
-    <dt>Enfoque</dt><dd>El panel proyecta las existencias según el ritmo de venta y ordena los productos por urgencia.</dd>
-    <dt>Decisión clave</dt><dd>La previsión se muestra como un rango, no como una cifra exacta, para que la incertidumbre sea visible.</dd>
-    <dt>Qué mediría</dt><dd>Días sin existencias y capital inmovilizado en productos de baja rotación.</dd>
+    <dt>Enfoque</dt><dd>Proyecta las existencias según las ventas semanales, las compara con el plazo de entrega y ordena los productos por urgencia.</dd>
+    <dt>Decisión clave</dt><dd>La previsión se muestra como un rango, no como una cifra exacta, para que la incertidumbre sea visible al decidir.</dd>
+    <dt>Tecnología</dt><dd>JavaScript y SVG sin dependencias, con pruebas automáticas para los cálculos de previsión.</dd>
   </dl>
+  <div class="actions"><a class="btn solid" href="inventario/index.html">Abrir la herramienta</a></div>
 </div></dialog>
 
 <script>

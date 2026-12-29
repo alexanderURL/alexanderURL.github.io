@@ -1,10 +1,14 @@
 # Portafolio de Alexander URL
 
-Sitio personal en un solo archivo, sin dependencias ni compilación.
+Sitio personal sin dependencias ni compilación.
 
 - `index.html`: portafolio completo (contenido, estilos y animaciones)
-- `demo/`: analizador de CSV que funciona por completo en el navegador
-- `demo/datos.test.js`: pruebas de los cálculos (`npm test`, requiere Node)
+- `demo/`: analizador de CSV
+- `inventario/`: previsión de existencias y pedidos
+- `contratos/`: extracción de fechas, importes y obligaciones por reglas
+- `*.test.js`: pruebas de los cálculos (`npm test`, requiere Node)
 
-Para verlo, abre `index.html`. La demo necesita un servidor local, por ejemplo `npx http-server .`
-Los proyectos marcados como «Concepto» no son encargos reales. Iconos de [Lucide](https://lucide.dev) (ISC).
+Las tres herramientas funcionan por completo en el navegador, sin enviar datos.
+
+Para verlo, abre `index.html`. Las herramientas necesitan un servidor local, por ejemplo `npx http-server .`
+Todos los datos de ejemplo son ficticios. Iconos de [Lucide](https://lucide.dev) (ISC).
